@@ -4,96 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sai Coumar</title>
-    <style>
-        body {
-            font-family: Monospace, monospace;
-            margin: 0;
-            padding: 0;
-            background-color: #252526;
-        }
-
-        header {
-            font-family: Monospace, monospace;
-            background-color: #3e3e42;
-            color: #ffff00;
-            padding: 0.5rem;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem 1rem;
-            padding: 0.5rem 1rem;
-        }
-
-        .prompt {
-            font-size: clamp(1rem, 3vw, 2.25rem);
-            overflow-wrap: anywhere;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 1rem;
-        }
-
-        nav a {
-            color: #ffff00;
-            text-decoration: none;
-            border-radius: 5px;
-            padding: 0.25rem 0.4rem;
-            font-size: clamp(0.95rem, 2vw, 1.5rem);
-            transition: background-color 0.3s ease;
-        }
-
-        nav a:hover,
-        nav a:focus-visible {
-            background-color: #555;
-        }
-
-
-        .under-construction {
-            width: min(90%, 600px);
-            margin: 15vh auto 2rem;
-            background-color: #2d2d30;
-            color: #ce9178;
-            padding: 20px;
-            border-radius: 10px;
-        }
-
-    </style>
-
+    <title>Portfolio — Sai Coumar</title>
+    <meta name="description" content="Projects by Sai Coumar.">
+    <meta property="og:title" content="Portfolio — Sai Coumar">
+    <meta property="og:description" content="Projects by Sai Coumar.">
+    <meta name="theme-color" content="#1a1a1b">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231a1a1b%22/%3E%3Ctext x=%224%22 y=%2222%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2216%22 fill=%22%23ffd75f%22%3E&gt;_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
         <nav>
-            
-                <div class="prompt">root@saiccoumar:/portfolio $ </div>
-                <div class="nav-links">
-                    <a href="index.html">Home</a>
-                    <a href="portfolio.html">Portfolio</a>
-                    <a href="links.html">Links</a>
-                </div>
-            
+            <div class="prompt">root@saiccoumar<span class="path">:~/portfolio</span> $<span class="cursor" aria-hidden="true"></span></div>
+            <div class="nav-links">
+                <a href="index.html">~/home</a>
+                <a href="portfolio.html" aria-current="page">~/portfolio</a>
+                <a href="links.html">~/links</a>
+            </div>
         </nav>
     </header>
 
-    <div class="under-construction">
-        <h2>Under Construction :(</h2>
-        <p>This page is currently under construction. Please check back later.</p>
-    </div>
+    <main>
+        <section class="window span-12">
+            <div class="titlebar">portfolio</div>
+            <div class="window-body">
+                <h2 class="cmd">ls ~/projects</h2>
+                <p><span class="bullet">~</span> Under construction :( Please check back later.</p>
+            </div>
+        </section>
+    </main>
 
 </body>
 

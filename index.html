@@ -4,331 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sai Coumar</title>
-    <style>
-        body {
-            font-family: Monospace, monospace;
-            margin: 0;
-            padding: 0;
-            background-color: #252526;
-        }
-
-        header {
-            font-family: Monospace, monospace;
-            background-color: #3e3e42;
-            color: #ffff00;
-            padding: 0.5rem;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem 1rem;
-            padding: 0.5rem 1rem;
-        }
-
-        .prompt {
-            font-size: clamp(1rem, 3vw, 2.25rem);
-            overflow-wrap: anywhere;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 1rem;
-        }
-
-        nav a {
-            color: #ffff00;
-            text-decoration: none;
-            border-radius: 5px;
-            padding: 0.25rem 0.4rem;
-            font-size: clamp(0.95rem, 2vw, 1.5rem);
-            transition: background-color 0.3s ease;
-        }
-
-        nav a:hover,
-        nav a:focus-visible {
-            background-color: #555;
-        }
-
-        .content {
-            color: #ce9178;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem);
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        .content + .content {
-            padding-top: 0;
-        }
-
-        .about-me,
-        .currently-working-on,
-        .most-recent-project,
-        .news {
-            background-color: #2d2d30;
-            border-radius: 8px;
-            padding: clamp(1rem, 3vw, 2.5rem);
-            min-width: 0;
-        }
-
-        .about-me { flex: 1 1 300px; }
-        .news { flex: 2 1 450px; overflow: auto; }
-        .currently-working-on,
-        .most-recent-project { flex: 1 1 400px; }
-
-        .about-me::after,
-        .currently-working-on::after,
-        .most-recent-project::after {
-            content: "";
-            display: block;
-            clear: both;
-        }
-
-        @media (max-width: 700px) {
-            .content {
-                flex-direction: column;
-                padding: 1rem;
-                gap: 1rem;
-            }
-
-            .content + .content {
-                padding-top: 0;
-            }
-
-            .float-img {
-                float: none !important;
-                display: block;
-                width: 100% !important;
-                max-width: 320px;
-                margin: 0 auto 1rem !important;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .about-me,
-            .currently-working-on,
-            .most-recent-project,
-            .news {
-                animation: none !important;
-                opacity: 1 !important;
-            }
-        }
-
-        .about-me,
-        .currently-working-on,
-        .most-recent-project,
-        .news {
-            opacity: 0;
-            animation: fadeIn 1s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        .about-me {
-            animation-delay: 0.5s;
-            /* Adjust delay as needed */
-        }
-
-        .currently-working-on {
-            animation-delay: 1s;
-            /* Adjust delay as needed */
-        }
-
-        .most-recent-project {
-            animation-delay: 1.125s;
-            /* Adjust delay as needed */
-        }
-
-        .news {
-            animation-delay: 0.75s;
-            /* Adjust delay as needed */
-        }
-
-        .image-container {
-            text-align: center;
-            margin-bottom: 2%;
-        }
-
-        .image-container img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        td a { color: #8bdcd9; }
-
-        .caption {
-            font-style: italic;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border-spacing: 0;
-        }
-
-        th,
-        td {
-            padding: 0.5rem;
-            vertical-align: top;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-            color: #6a9955
-        }
-
-        th {
-            background-color: #333;
-            color: #ffff00;
-        }
-
-        .scrollable-table {
-            max-height: 70vh;
-            overflow-y: auto;
-        }
-    </style>
-
+    <title>Sai Coumar — Ph.D. student, robotics &amp; systems</title>
+    <meta name="description" content="Sai Coumar is a Computer Science Ph.D. student at Purdue (CoMMA Lab) working on systems-optimized motion planning in robotics.">
+    <meta property="og:title" content="Sai Coumar — Ph.D. student, robotics &amp; systems">
+    <meta property="og:description" content="Sai Coumar is a Computer Science Ph.D. student at Purdue (CoMMA Lab) working on systems-optimized motion planning in robotics.">
+    <meta name="theme-color" content="#1a1a1b">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231a1a1b%22/%3E%3Ctext x=%224%22 y=%2222%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2216%22 fill=%22%23ffd75f%22%3E&gt;_%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
         <nav>
-            <div class="prompt">root@saiccoumar:/home $ </div>
+            <div class="prompt">root@saiccoumar<span class="path">:~</span> $<span class="cursor" aria-hidden="true"></span></div>
             <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="links.html">Links</a>
+                <a href="index.html" aria-current="page">~/home</a>
+                <a href="portfolio.html">~/portfolio</a>
+                <a href="links.html">~/links</a>
             </div>
         </nav>
     </header>
 
-    <div class="content">
-        <div class="about-me">
-            <h2 style="color: #8bdcd9;">$ Sai Coumar</h2>
-            <div class="image-container">
-                <img class="float-img" style="width: 45%; float: left; margin-right: 2.5%; padding: 2.5%;" src="images/profile.jpg" alt="Profile Image">
-            </div>
-            <p> <span style="color: #be2eab; ">~</span> Hi everyone! I'm Sai and I'm a Ph.D. student in Computer Science at Purdue University with CoMMA Lab.
+    <main>
+        <section class="window span-5">
+            <div class="titlebar">about.txt</div>
+            <div class="window-body">
+                <h2 class="cmd">whoami</h2>
+                <img class="img-left w-45 profile" src="images/profile.jpg" alt="Portrait of Sai Coumar">
+                <p> <span class="bullet">~</span> Hi everyone! I'm Sai and I'm a Ph.D. student in Computer Science at Purdue University with CoMMA Lab.
                 My research interests are primarily in systems optimized motion planning in robotics, but I'm also particularly interested in distributed networks, machine learning, and computational linear algebra and statistics. 
                 I'm also a big fan of retro gaming and emulation and I love Final Fantasy! </p>
-        </div>
-        <div class="news">
-            <h2 style="color: #8bdcd9;">$ News</h2>
-            <div class="scrollable-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width:7.5em">Date</th>
-                            <th>Headline</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>2025-08-21</td>
-                            <td>I've just started my Ph.D. in Computer Science at Purdue with CoMMA Lab!</td>
-                        </tr>
-                        <tr>
-                            <td>2024-08-01</td>
-                            <td>I have joined Motorola Solutions as a systems engineer with Upgrade Operations!</td>
-                        </tr>
-                        <tr>
-                            <td>2024-05-17</td>
-                            <td>My medium article "How to Use a Smartphone as a Webcam with OpenCV" has just reached 500 views! Check it out @
-                                <a href="https://medium.com/p/b68773db9ddd">https://medium.com/p/b68773db9ddd</a></td>
-                        </tr>
-                        <tr>
-                            <td>2024-05-12</td>
-                            <td>I've uploaded a few datasets I've curated in personal projects to kaggle. Check them out
-                                @ <a href="https://www.kaggle.com/redsilhouette/datasets">https://www.kaggle.com/redsilhouette/datasets</a>! </td>
-                        </tr>
-                        <tr>
-                            <td>2024-05-10</td>
-                            <td>I've officially graduated from Purdue University with my Bachelors of Science in
-                                Computer Science and Data Science.</td>
-                        </tr>
-                        <tr>
-                            <td>2024-01-06</td>
-                            <td>My poker framework for testing AI algorithms is now complete! Check it out @
-                                <a href="https://github.com/saiccoumar/Poker">https://github.com/saiccoumar/Poker</a>.</td>
-                        </tr>
-
-                        <!-- More rows -->
-                    </tbody>
-                </table>
             </div>
-        </div>
-    </div>
-    <div class="content">
-        <div class="currently-working-on">
-            <h2 style="color: #8bdcd9;">$ Currently Working On:</h2>
-            <div class="image-container">
-                <img class="float-img" style="width: 40%; float: right; margin-left: 20px;" src="images/cluster.jpg" alt="Image">
+        </section>
+        <section class="window span-7">
+            <div class="titlebar">news.log</div>
+            <div class="window-body">
+                <h2 class="cmd">tail news.log</h2>
+                <ul class="log">
+                    <li><time datetime="2025-08-21">2025-08-21</time><span>I've just started my Ph.D. in Computer Science at Purdue with CoMMA Lab!</span></li>
+                    <li><time datetime="2024-08-01">2024-08-01</time><span>I have joined Motorola Solutions as a systems engineer with Upgrade Operations!</span></li>
+                    <li><time datetime="2024-05-17">2024-05-17</time><span>My medium article "How to Use a Smartphone as a Webcam with OpenCV" has just reached 500 views! Check it out @ <a href="https://medium.com/p/b68773db9ddd">https://medium.com/p/b68773db9ddd</a></span></li>
+                    <li><time datetime="2024-05-12">2024-05-12</time><span>I've uploaded a few datasets I've curated in personal projects to kaggle. Check them out @ <a href="https://www.kaggle.com/redsilhouette/datasets">https://www.kaggle.com/redsilhouette/datasets</a>!</span></li>
+                    <li><time datetime="2024-05-10">2024-05-10</time><span>I've officially graduated from Purdue University with my Bachelors of Science in Computer Science and Data Science.</span></li>
+                    <li><time datetime="2024-01-06">2024-01-06</time><span>My poker framework for testing AI algorithms is now complete! Check it out @ <a href="https://github.com/saiccoumar/Poker">https://github.com/saiccoumar/Poker</a>.</span></li>
+                </ul>
             </div>
-            <p> <span style="color: #be2eab;">~</span> I'm currently building my homelab's compute cluster!</p>
-            <p>
-                <span style="color: #be2eab;">~</span> For the last year, I have slowly been accumulating recycled hardware to build my a small distributed cluster to help me with systems research! So far I have a HP DL380p Gen 9, a HP DL380p Gen 8, 
+        </section>
+        <section class="window span-6">
+            <div class="titlebar">homelab.md</div>
+            <div class="window-body">
+                <h2 class="cmd">cat ./currently_working_on.md</h2>
+                <img class="img-right w-40" src="images/cluster.jpg" alt="Homelab compute cluster rack">
+                <p> <span class="bullet">~</span> I'm currently building my homelab's compute cluster!</p>
+                <p>
+                <span class="bullet">~</span> For the last year, I have slowly been accumulating recycled hardware to build my a small distributed cluster to help me with systems research! So far I have a HP DL380p Gen 9, a HP DL380p Gen 8, 
                 a Dell Precision 3420, a Dell Precision t5810, a Raspberry Pi Zero 2 W, a custom built HPC with 4 A5000 GPUs, a UPS for backup power, and two switches in a custom fabricated enclosure. I run critical services such as VPNs and DNS on the Dell Precision 3420, non-critical services and various sandbox virtual machines on my DL380p Gen 9, a NAS on my DL380p Gen 8, and a GPU-accelerated compute node on my HPC Server.
                 This cluster features a variety of software, from hypervisors such as Proxmox and VMware ESXi, to various open-source services such as Pi-Hole, TrueNAS, Jellyfin, and more. My network topology has been customized with a tiered distributed memory hierarchy and various optimizations for redundancy and performance under resource constraints. 
             </p>
-           
-            <p> <span style="color: #be2eab;">~</span>
+                <p> <span class="bullet">~</span>
                 Many people have asked me why I would go through the effort of putting together such a hefty cluster - especially when I barely push it past 5% load on most days! Truthfully, much of this cluster happened to accidentally fall into my hands.
                 I have been quite fortunate to have acquired all of these servers from e-waste and decommisioned industry setups and I absolutely love being able to squeeze a little bit of life out of them. The major exception to this is my HPC,
                 which I consider to be a bit of a historical relic. My HPC, Sparta, is fitted with 4x NVIDIA A5000 GPUs with NVLink bridges and SLI. These features have been abandoned in favor of enterprise grade NVSwitches in data centers rendering later generations essentially inaccessible to workstation builds. This system took quite a while to acquire parts for, but I loved spending the time to plan it all out and put it together.
             </p>
-            <p> <span style="color: #be2eab;">~</span>
+                <p> <span class="bullet">~</span>
                 As a Ph.D. student in robotics with a specialization systems optimization these resources have become invaluable to my work. Having a personal network at my disposable provides me avenues to prototype concepts tailored to distributed systems and very specific technologies that I fear has been 
                 rather abstracted from many of my peers in the form of research clusters and cloud compute. I can't count the number of times I've been able to quickly deploy an entire system from scratch to test certain tools on controlled clean virtual machines in the little time this clsuter has been up, nor can I quantify the value of having self hosted services to aid my workflow. 
                 Additionally, I find getting down and dirty with the hardware provides me a unique perspective of the advanced systems I work with professionally. 
             </p>
-
-        </div>
-        <div class="most-recent-project">
-            <h2 class="project-title" style="color: #8bdcd9;">$ Pinned Project:</h2>
-            <div class="image-container">
-                <img class="float-img" style="width: 50%; float: left; margin-right: 20px;" src="images/bastion.png" alt="Image">
             </div>
-            <p> <span style="color: #be2eab;">~</span> I'm happy to present Bastion! Bastion is my unified SSH manager centralizing SSH connections with better pubkey management for LAN networks based on the concept of ProxyJumping through fortified bastion hosts.  </p>
-            <p>
-                <span style="color: #be2eab;">~</span> I was inspired to make Bastion after studying systems and networking architectures designed for high security environments, such as federal and military networks. 
+        </section>
+        <section class="window span-6">
+            <div class="titlebar">bastion.md</div>
+            <div class="window-body">
+                <h2 class="cmd">cat ./pinned_project.md</h2>
+                <img class="img-left w-50" src="images/bastion.png" alt="Bastion network diagram">
+                <p> <span class="bullet">~</span> I'm happy to present Bastion! Bastion is my unified SSH manager centralizing SSH connections with better pubkey management for LAN networks based on the concept of ProxyJumping through fortified bastion hosts.  </p>
+                <p>
+                <span class="bullet">~</span> I was inspired to make Bastion after studying systems and networking architectures designed for high security environments, such as federal and military networks. 
                 The core concept behind bastion is to design a robust communication schematic where all nodes can communicate through fortified hosts, minimizing the attack surface of the network while still allowing for efficient communication between nodes. 
                 Unfortified nodes can must authenticate with the bastio host before being allowed to communicate with peers on the network. If nodes are compromised they can easily be quarantined by the bastion host from the rest of the network and prevent more nodes from being compromised. 
                 While this puts a lot of trust in the bastion host, it makes it far easier for administrators to make an entire network resilient by focusing security efforts on a few bastion hosts rather than every node on the network. 
                 Additionally, multiple bastion hosts can be deployed to ensure redundancy and load balancing. 
             </p>
-            <p> <span style="color: #be2eab;">~</span> In practice, Bastion would only very rarely be actually useful. The core functionality of managing SSH permissions and accounts can be handled by a domain controller with password locking mechanisms. 
+                <p> <span class="bullet">~</span> In practice, Bastion would only very rarely be actually useful. The core functionality of managing SSH permissions and accounts can be handled by a domain controller with password locking mechanisms. 
                 SSH also has a built in proxyjump feature that allows users to send their connection through other hosts, however Bastion fundamentally reworks the implementation to shift the trust model to the bastion host rather than the nodes in a network. 
                 In WAN networking this wouldn't make much sense since you typically trust your endpoints more than random intermediary hosts on the Internet, but in LAN environments where nodes could easily be compromised, a trust model that shifts trust to fortified hosts makes more sense.
                 The implementation was a rewarding learning experience as I had to fundamentally rework how SSH connections are made and managed, and I ended up learning many of the internal workings of SSH along the way. I don't intend to expand Bastion further, however I am interested in applying some of these concepts to multi-agent drone robotics for resilient SWARM networks in the future.
                 
 
             </p>
-        </div>
-    </div>
+            </div>
+        </section>
+    </main>
 
 </body>
 
-</html>
+</html>
