@@ -1,3 +1,6 @@
+---
+# Content comes from _data/home.yml. Edit that file, not this one.
+---
 <!DOCTYPE html>
 <html lang="en">
 
@@ -29,75 +32,31 @@
     </header>
 
     <main>
-        <section class="window span-5">
-            <div class="titlebar">about.txt</div>
+{%- assign h = site.data.home -%}
+{%- assign windows = "about,news,working_on,pinned" | split: "," -%}
+{%- for key in windows -%}
+{%- assign w = h[key] %}
+        <section class="window {% if forloop.index == 1 %}span-5{% elsif forloop.index == 2 %}span-7{% else %}span-6{% endif %}">
+            <div class="titlebar">{{ w.filename }}</div>
             <div class="window-body">
-                <h2 class="cmd">whoami</h2>
-                <img class="img-left w-45 profile" src="images/profile.jpg" alt="Portrait of Sai Coumar">
-                <p> <span class="bullet">~</span> Hi everyone! I'm Sai and I'm a Ph.D. student in Computer Science at Purdue University with CoMMA Lab.
-                My research interests are primarily in systems optimized motion planning in robotics, but I'm also particularly interested in distributed networks, machine learning, and computational linear algebra and statistics. 
-                I'm also a big fan of retro gaming and emulation and I love Final Fantasy! </p>
-            </div>
-        </section>
-        <section class="window span-7">
-            <div class="titlebar">news.log</div>
-            <div class="window-body">
-                <h2 class="cmd">tail news.log</h2>
+                <h2 class="cmd">{{ w.command }}</h2>
+{%- if key == "news" %}
                 <ul class="log">
-                    <li><time datetime="2025-08-21">2025-08-21</time><span>I've just started my Ph.D. in Computer Science at Purdue with CoMMA Lab!</span></li>
-                    <li><time datetime="2024-08-01">2024-08-01</time><span>I have joined Motorola Solutions as a systems engineer with Upgrade Operations!</span></li>
-                    <li><time datetime="2024-05-17">2024-05-17</time><span>My medium article "How to Use a Smartphone as a Webcam with OpenCV" has just reached 500 views! Check it out @ <a href="https://medium.com/p/b68773db9ddd">https://medium.com/p/b68773db9ddd</a></span></li>
-                    <li><time datetime="2024-05-12">2024-05-12</time><span>I've uploaded a few datasets I've curated in personal projects to kaggle. Check them out @ <a href="https://www.kaggle.com/redsilhouette/datasets">https://www.kaggle.com/redsilhouette/datasets</a>!</span></li>
-                    <li><time datetime="2024-05-10">2024-05-10</time><span>I've officially graduated from Purdue University with my Bachelors of Science in Computer Science and Data Science.</span></li>
-                    <li><time datetime="2024-01-06">2024-01-06</time><span>My poker framework for testing AI algorithms is now complete! Check it out @ <a href="https://github.com/saiccoumar/Poker">https://github.com/saiccoumar/Poker</a>.</span></li>
+{%- for e in w.entries %}
+                    <li><time datetime="{{ e.date }}">{{ e.date }}</time><span>{{ e.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+{%- endfor %}
                 </ul>
+{%- else %}
+{%- if w.image %}
+                <img class="img-{{ w.image.side | default: 'left' }} w-{{ w.image.width | default: 45 }}{% if w.image.grayscale %} profile{% endif %}" src="images/{{ w.image.src }}" alt="{{ w.image.alt | escape }}">
+{%- endif %}
+                <div class="prose">
+                {{ w.body | markdownify }}
+                </div>
+{%- endif %}
             </div>
         </section>
-        <section class="window span-6">
-            <div class="titlebar">homelab.md</div>
-            <div class="window-body">
-                <h2 class="cmd">cat ./currently_working_on.md</h2>
-                <img class="img-right w-40" src="images/cluster.jpg" alt="Homelab compute cluster rack">
-                <p> <span class="bullet">~</span> I'm currently building my homelab's compute cluster!</p>
-                <p>
-                <span class="bullet">~</span> For the last year, I have slowly been accumulating recycled hardware to build my a small distributed cluster to help me with systems research! So far I have a HP DL380p Gen 9, a HP DL380p Gen 8, 
-                a Dell Precision 3420, a Dell Precision t5810, a Raspberry Pi Zero 2 W, a custom built HPC with 4 A5000 GPUs, a UPS for backup power, and two switches in a custom fabricated enclosure. I run critical services such as VPNs and DNS on the Dell Precision 3420, non-critical services and various sandbox virtual machines on my DL380p Gen 9, a NAS on my DL380p Gen 8, and a GPU-accelerated compute node on my HPC Server.
-                This cluster features a variety of software, from hypervisors such as Proxmox and VMware ESXi, to various open-source services such as Pi-Hole, TrueNAS, Jellyfin, and more. My network topology has been customized with a tiered distributed memory hierarchy and various optimizations for redundancy and performance under resource constraints. 
-            </p>
-                <p> <span class="bullet">~</span>
-                Many people have asked me why I would go through the effort of putting together such a hefty cluster - especially when I barely push it past 5% load on most days! Truthfully, much of this cluster happened to accidentally fall into my hands.
-                I have been quite fortunate to have acquired all of these servers from e-waste and decommisioned industry setups and I absolutely love being able to squeeze a little bit of life out of them. The major exception to this is my HPC,
-                which I consider to be a bit of a historical relic. My HPC, Sparta, is fitted with 4x NVIDIA A5000 GPUs with NVLink bridges and SLI. These features have been abandoned in favor of enterprise grade NVSwitches in data centers rendering later generations essentially inaccessible to workstation builds. This system took quite a while to acquire parts for, but I loved spending the time to plan it all out and put it together.
-            </p>
-                <p> <span class="bullet">~</span>
-                As a Ph.D. student in robotics with a specialization systems optimization these resources have become invaluable to my work. Having a personal network at my disposable provides me avenues to prototype concepts tailored to distributed systems and very specific technologies that I fear has been 
-                rather abstracted from many of my peers in the form of research clusters and cloud compute. I can't count the number of times I've been able to quickly deploy an entire system from scratch to test certain tools on controlled clean virtual machines in the little time this clsuter has been up, nor can I quantify the value of having self hosted services to aid my workflow. 
-                Additionally, I find getting down and dirty with the hardware provides me a unique perspective of the advanced systems I work with professionally. 
-            </p>
-            </div>
-        </section>
-        <section class="window span-6">
-            <div class="titlebar">bastion.md</div>
-            <div class="window-body">
-                <h2 class="cmd">cat ./pinned_project.md</h2>
-                <img class="img-left w-50" src="images/bastion.png" alt="Bastion network diagram">
-                <p> <span class="bullet">~</span> I'm happy to present Bastion! Bastion is my unified SSH manager centralizing SSH connections with better pubkey management for LAN networks based on the concept of ProxyJumping through fortified bastion hosts.  </p>
-                <p>
-                <span class="bullet">~</span> I was inspired to make Bastion after studying systems and networking architectures designed for high security environments, such as federal and military networks. 
-                The core concept behind bastion is to design a robust communication schematic where all nodes can communicate through fortified hosts, minimizing the attack surface of the network while still allowing for efficient communication between nodes. 
-                Unfortified nodes can must authenticate with the bastio host before being allowed to communicate with peers on the network. If nodes are compromised they can easily be quarantined by the bastion host from the rest of the network and prevent more nodes from being compromised. 
-                While this puts a lot of trust in the bastion host, it makes it far easier for administrators to make an entire network resilient by focusing security efforts on a few bastion hosts rather than every node on the network. 
-                Additionally, multiple bastion hosts can be deployed to ensure redundancy and load balancing. 
-            </p>
-                <p> <span class="bullet">~</span> In practice, Bastion would only very rarely be actually useful. The core functionality of managing SSH permissions and accounts can be handled by a domain controller with password locking mechanisms. 
-                SSH also has a built in proxyjump feature that allows users to send their connection through other hosts, however Bastion fundamentally reworks the implementation to shift the trust model to the bastion host rather than the nodes in a network. 
-                In WAN networking this wouldn't make much sense since you typically trust your endpoints more than random intermediary hosts on the Internet, but in LAN environments where nodes could easily be compromised, a trust model that shifts trust to fortified hosts makes more sense.
-                The implementation was a rewarding learning experience as I had to fundamentally rework how SSH connections are made and managed, and I ended up learning many of the internal workings of SSH along the way. I don't intend to expand Bastion further, however I am interested in applying some of these concepts to multi-agent drone robotics for resilient SWARM networks in the future.
-                
-
-            </p>
-            </div>
-        </section>
+{%- endfor %}
     </main>
 
 </body>

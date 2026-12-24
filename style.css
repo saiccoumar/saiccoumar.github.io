@@ -248,3 +248,6 @@ main {
     .window, .cursor { animation: none; }
     .profile { transition: none; }
 }
+
+/* Paragraphs rendered from _data/home.yml get the ~ marker automatically */
+.prose p::before { content: "~ "; color: var(--muted); }
