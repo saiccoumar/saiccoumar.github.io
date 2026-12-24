@@ -25,7 +25,8 @@
             <div class="prompt">root@saiccoumar<span class="path">:~</span> $<span class="cursor" aria-hidden="true"></span></div>
             <div class="nav-links">
                 <a href="index.html" aria-current="page">~/home</a>
-                <a href="portfolio.html">~/portfolio</a>
+                <a href="projects.html">~/projects</a>
+                <a href="papers.html">~/papers</a>
                 <a href="links.html">~/links</a>
             </div>
         </nav>
@@ -33,10 +34,10 @@
 
     <main>
 {%- assign h = site.data.home -%}
-{%- assign windows = "about,news,working_on,pinned" | split: "," -%}
+{%- assign windows = "about,news,pinned,working_on" | split: "," -%}
 {%- for key in windows -%}
 {%- assign w = h[key] %}
-        <section class="window {% if forloop.index == 1 %}span-5{% elsif forloop.index == 2 %}span-7{% else %}span-6{% endif %}">
+        <section class="window {% if forloop.index == 1 %}span-5{% elsif forloop.index == 2 %}span-7{% else %}span-6{% endif %}"{% if w.live.source %} data-live-source="{{ w.live.source }}" data-live-filename="{{ w.live.filename }}" data-live-command="{{ w.live.command | escape }}"{% endif %}>
             <div class="titlebar">{{ w.filename }}</div>
             <div class="window-body">
                 <h2 class="cmd">{{ w.command }}</h2>
@@ -58,6 +59,13 @@
         </section>
 {%- endfor %}
     </main>
+    <footer class="site-footer">
+        <p>&copy; {{ site.time | date: "%Y" }} Sai Coumar. Content on this site is licensed under
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+            (<a href="LICENSE.txt">full text</a>).</p>
+    </footer>
+    <script src="commalab.js" defer></script>
+    <script src="pinned.js" defer></script>
 
 </body>
 
