@@ -17,37 +17,55 @@
             font-family: Monospace, monospace;
             background-color: #3e3e42;
             color: #ffff00;
-            padding: 1%;
+            padding: 0.5rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
         nav {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            padding: 1%;
+            gap: 0.5rem 1rem;
+            padding: 0.5rem 1rem;
         }
-    
+
+        .prompt {
+            font-size: clamp(1rem, 3vw, 2.25rem);
+            overflow-wrap: anywhere;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+        }
+
         nav a {
             color: #ffff00;
             text-decoration: none;
             border-radius: 5px;
+            padding: 0.25rem 0.4rem;
+            font-size: clamp(0.95rem, 2vw, 1.5rem);
             transition: background-color 0.3s ease;
         }
-    
-        nav div:first-child {
-            flex-basis: 75%;
-        }
-    
-        nav div:last-child {
-            flex-basis: 25%;
-            text-align: right;
+
+        nav a:hover,
+        nav a:focus-visible {
+            background-color: #555;
         }
 
 
         .under-construction {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            width: min(90%, 600px);
+            margin: 15vh auto 2rem;
             background-color: #2d2d30;
             color: #ce9178;
             padding: 20px;
@@ -62,11 +80,11 @@
     <header>
         <nav>
             
-                <div style="font-size: 3vw;">root@saiccoumar:/portfolio $ </div>
-                <div>
-                    <a href="index.html" style="font-size: 2vw;">Home</a>
-                    <a href="portfolio.html" style="font-size: 2vw;">Portfolio</a>
-                    <a href="links.html" style="font-size: 2vw;">Links</a>
+                <div class="prompt">root@saiccoumar:/portfolio $ </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="portfolio.html">Portfolio</a>
+                    <a href="links.html">Links</a>
                 </div>
             
         </nav>

@@ -17,64 +17,117 @@
             font-family: Monospace, monospace;
             background-color: #3e3e42;
             color: #ffff00;
-            padding: 1%;
+            padding: 0.5rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
 
         nav {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            padding: 1%;
+            gap: 0.5rem 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .prompt {
+            font-size: clamp(1rem, 3vw, 2.25rem);
+            overflow-wrap: anywhere;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
         }
 
         nav a {
             color: #ffff00;
             text-decoration: none;
             border-radius: 5px;
+            padding: 0.25rem 0.4rem;
+            font-size: clamp(0.95rem, 2vw, 1.5rem);
             transition: background-color 0.3s ease;
         }
 
-        nav div:first-child {
-            flex-basis: 75%;
-        }
-
-        nav div:last-child {
-            flex-basis: 25%;
-            text-align: right;
+        nav a:hover,
+        nav a:focus-visible {
+            background-color: #555;
         }
 
         .content {
             color: #ce9178;
             display: flex;
-            padding: 2.5%;
             flex-wrap: wrap;
-            /* Allow items to wrap */
-            font-size: 1.25vw;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.2rem);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
-        /* Adjustments for mobile */
-        @media (max-width: 1000px) {
+        .content + .content {
+            padding-top: 0;
+        }
+
+        .about-me,
+        .currently-working-on,
+        .most-recent-project,
+        .news {
+            background-color: #2d2d30;
+            border-radius: 8px;
+            padding: clamp(1rem, 3vw, 2.5rem);
+            min-width: 0;
+        }
+
+        .about-me { flex: 1 1 300px; }
+        .news { flex: 2 1 450px; overflow: auto; }
+        .currently-working-on,
+        .most-recent-project { flex: 1 1 400px; }
+
+        .about-me::after,
+        .currently-working-on::after,
+        .most-recent-project::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        @media (max-width: 700px) {
             .content {
                 flex-direction: column;
-                /* Stack items vertically */
-                font-size: 3vw;
+                padding: 1rem;
+                gap: 1rem;
             }
 
+            .content + .content {
+                padding-top: 0;
+            }
+
+            .float-img {
+                float: none !important;
+                display: block;
+                width: 100% !important;
+                max-width: 320px;
+                margin: 0 auto 1rem !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
             .about-me,
             .currently-working-on,
             .most-recent-project,
             .news {
-                margin-bottom: 20px;
-                /* Add some space between sections */
-            }
-
-            .nav,
-            .about-me,
-            .currently-working-on,
-            .most-recent-project,
-            .news {
-                flex: 100%;
-                /* Make sections full width on small screens */
+                animation: none !important;
+                opacity: 1 !important;
             }
         }
 
@@ -116,37 +169,6 @@
             /* Adjust delay as needed */
         }
 
-        .about-me {
-            background-color: #2d2d30;
-            border-radius: 0.5%;
-            padding: 5%;
-            flex: 20%;
-            margin-right: 2.5%;
-        }
-
-        .currently-working-on {
-            background-color: #2d2d30;
-            border-radius: 0.5%;
-            padding: 5%;
-            flex: 37.5%;
-            margin-right: 2.5%;
-        }
-
-        .most-recent-project {
-            background-color: #2d2d30;
-            border-radius: 0.5%;
-            padding: 5%;
-            flex: 37.5%;
-        }
-
-        .news {
-            background-color: #2d2d30;
-            border-radius: 0.5%;
-            padding: 2%;
-            flex: 60%;
-            overflow: auto;
-        }
-
         .image-container {
             text-align: center;
             margin-bottom: 2%;
@@ -156,6 +178,8 @@
             max-width: 100%;
             height: auto;
         }
+
+        td a { color: #8bdcd9; }
 
         .caption {
             font-style: italic;
@@ -169,7 +193,8 @@
 
         th,
         td {
-            padding: 0.5%;
+            padding: 0.5rem;
+            vertical-align: top;
             border-bottom: 1px solid #ddd;
             text-align: left;
             color: #6a9955
@@ -181,7 +206,7 @@
         }
 
         .scrollable-table {
-            max-height: 700px;
+            max-height: 70vh;
             overflow-y: auto;
         }
     </style>
@@ -191,11 +216,11 @@
 <body>
     <header>
         <nav>
-            <div style="font-size: 3vw;">root@saiccoumar:/home $ </div>
-            <div>
-                <a href="index.html" style="font-size: 2vw;">Home</a>
-                <a href="portfolio.html" style="font-size: 2vw;">Portfolio</a>
-                <a href="links.html" style="font-size: 2vw;">Links</a>
+            <div class="prompt">root@saiccoumar:/home $ </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="links.html">Links</a>
             </div>
         </nav>
     </header>
@@ -204,7 +229,7 @@
         <div class="about-me">
             <h2 style="color: #8bdcd9;">$ Sai Coumar</h2>
             <div class="image-container">
-                <img style="width: 45%; float: left; margin-right: 2.5%; padding: 2.5%;" src="images/profile.jpg" alt="Profile Image">
+                <img class="float-img" style="width: 45%; float: left; margin-right: 2.5%; padding: 2.5%;" src="images/profile.jpg" alt="Profile Image">
             </div>
             <p> <span style="color: #be2eab; ">~</span> Hi everyone! I'm Sai and I'm a Ph.D. student in Computer Science at Purdue University with CoMMA Lab.
                 My research interests are primarily in systems optimized motion planning in robotics, but I'm also particularly interested in distributed networks, machine learning, and computational linear algebra and statistics. 
@@ -216,7 +241,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <th style="width:17%">Date</th>
+                            <th style="width:7.5em">Date</th>
                             <th>Headline</th>
                         </tr>
                     </thead>
@@ -232,12 +257,12 @@
                         <tr>
                             <td>2024-05-17</td>
                             <td>My medium article "How to Use a Smartphone as a Webcam with OpenCV" has just reached 500 views! Check it out @
-                                https://medium.com/p/b68773db9ddd</td>
+                                <a href="https://medium.com/p/b68773db9ddd">https://medium.com/p/b68773db9ddd</a></td>
                         </tr>
                         <tr>
                             <td>2024-05-12</td>
                             <td>I've uploaded a few datasets I've curated in personal projects to kaggle. Check them out
-                                @ https://www.kaggle.com/redsilhouette/datasets! </td>
+                                @ <a href="https://www.kaggle.com/redsilhouette/datasets">https://www.kaggle.com/redsilhouette/datasets</a>! </td>
                         </tr>
                         <tr>
                             <td>2024-05-10</td>
@@ -247,7 +272,7 @@
                         <tr>
                             <td>2024-01-06</td>
                             <td>My poker framework for testing AI algorithms is now complete! Check it out @
-                                https://github.com/saiccoumar/Poker.</td>
+                                <a href="https://github.com/saiccoumar/Poker">https://github.com/saiccoumar/Poker</a>.</td>
                         </tr>
 
                         <!-- More rows -->
@@ -260,7 +285,7 @@
         <div class="currently-working-on">
             <h2 style="color: #8bdcd9;">$ Currently Working On:</h2>
             <div class="image-container">
-                <img style="width: 40%; float: right; margin-right: 20px;" src="images/cluster.jpg" alt="Image">
+                <img class="float-img" style="width: 40%; float: right; margin-left: 20px;" src="images/cluster.jpg" alt="Image">
             </div>
             <p> <span style="color: #be2eab;">~</span> I'm currently building my homelab's compute cluster!</p>
             <p>
@@ -284,7 +309,7 @@
         <div class="most-recent-project">
             <h2 class="project-title" style="color: #8bdcd9;">$ Pinned Project:</h2>
             <div class="image-container">
-                <img style="width: 50%; float: left; margin-right: 20px;" src="images/bastion.png" alt="Image">
+                <img class="float-img" style="width: 50%; float: left; margin-right: 20px;" src="images/bastion.png" alt="Image">
             </div>
             <p> <span style="color: #be2eab;">~</span> I'm happy to present Bastion! Bastion is my unified SSH manager centralizing SSH connections with better pubkey management for LAN networks based on the concept of ProxyJumping through fortified bastion hosts.  </p>
             <p>
@@ -306,4 +331,4 @@
 
 </body>
 
-</html>
+</html>

@@ -17,68 +17,84 @@
             font-family: Monospace, monospace;
             background-color: #3e3e42;
             color: #ffff00;
-            padding: 1%;
+            padding: 0.5rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
 
         nav {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            padding: 1%;
+            gap: 0.5rem 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .prompt {
+            font-size: clamp(1rem, 3vw, 2.25rem);
+            overflow-wrap: anywhere;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
         }
 
         nav a {
             color: #ffff00;
             text-decoration: none;
             border-radius: 5px;
+            padding: 0.25rem 0.4rem;
+            font-size: clamp(0.95rem, 2vw, 1.5rem);
             transition: background-color 0.3s ease;
         }
 
-        nav div:first-child {
-            flex-basis: 75%;
+        nav a:hover,
+        nav a:focus-visible {
+            background-color: #555;
         }
 
-        nav div:last-child {
-            flex-basis: 25%;
-            text-align: right;
-        }
-
-        table {
-            
+        .links-table {
+            margin: 1.25rem;
             border-collapse: separate;
             border-spacing: 0 10px;
-            border-radius: 10px;
-            overflow: hidden;
+            width: calc(100% - 2.5rem);
+            max-width: 700px;
         }
-
-    
 
         td {
-            padding: 1%;
+            padding: 0.5rem 0.75rem;
             background-color: #2d2d30;
-            border: 1px solid transparent;
             border-radius: 10px;
-            max-width: 40%;
         }
 
-        td a,p {
+        td a,
+        td p {
             display: flex;
             align-items: center;
+            gap: 0.75rem;
             text-decoration: none;
             color: #d79638;
             margin: 5px;
-            font-size: 2.5vw;
-            
+            font-size: clamp(1rem, 0.8rem + 1.2vw, 1.75rem);
+            overflow-wrap: anywhere;
         }
 
         td img {
-            width: 5%;
-            height: 5%;
-            margin-right: 2%;
+            width: 1.6em;
+            height: 1.6em;
+            flex-shrink: 0;
+            object-fit: cover;
             border-radius: 50%;
-        }
-        .links-table{
-            margin: 20px;
         }
     </style>
 
@@ -87,11 +103,11 @@
 <body>
     <header>
             <nav>
-                <div style="font-size: 3vw;">root@saiccoumar:/links $ </div>
-                <div>
-                    <a href="index.html" style="font-size: 2vw;">Home</a>
-                    <a href="portfolio.html" style="font-size: 2vw;">Portfolio</a>
-                    <a href="links.html" style="font-size: 2vw;">Links</a>
+                <div class="prompt">root@saiccoumar:/links $ </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="portfolio.html">Portfolio</a>
+                    <a href="links.html">Links</a>
                 </div>
         </nav>
     </header>
@@ -123,4 +139,4 @@
 
 </body>
 
-</html>
+</html>
