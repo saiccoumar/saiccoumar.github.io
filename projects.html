@@ -34,10 +34,41 @@
             <div class="titlebar">projects</div>
             <div class="window-body">
                 <h2 class="cmd">ls ~/projects</h2>
-                <p><span class="bullet">~</span> Under construction :( Please check back later.</p>
+                <h2 class="paper-year">2026</h2>
+                <ol class="paper-list">
+                    <li class="paper">
+                        <div class="paper-side">
+                            <a href="https://saiccoumar.github.io/web-ascii/"><img class="paper-thumb" src="images/web-ascii.jpg" alt="Screenshot of the ASCII converter turning a photo of a bridge into ASCII art"></a>
+                        </div>
+                        <div class="paper-main">
+                            <div class="paper-title">ASCII Converter: image-to-ASCII in the browser</div>
+                            <div class="paper-authors"><strong class="paper-self">Sai Coumar</strong></div>
+                            <div class="paper-venue">Web app · ONNX Runtime Web, WebGPU</div>
+                            <div class="paper-links">
+                                <button type="button" class="pub-btn" aria-expanded="false" aria-controls="web-ascii-abs">abs</button>
+                                <a class="pub-btn" href="https://saiccoumar.github.io/web-ascii/">demo</a>
+                                <a class="pub-btn" href="https://github.com/saiccoumar/web-ascii">code</a>
+                                <a class="pub-btn" href="https://github.com/saiccoumar/deep_ascii_converter">original</a>
+                            </div>
+                            <div class="paper-panel" id="web-ascii-abs" hidden>
+                                <p>An interactive web version of ASCIIv2, my earlier research project on converting images into ASCII art. Drop in a photo and compare 12 conversion methods live, from simple brightness ramps and edge detection to classical classifiers and neural networks. Everything runs in the browser, using the GPU through WebGPU when available.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
     </main>
+    <script>
+        // [abs] toggles, as on the papers page.
+        document.querySelectorAll(".paper-links button[aria-controls]").forEach((b) => {
+            b.addEventListener("click", () => {
+                const panel = document.getElementById(b.getAttribute("aria-controls"));
+                panel.hidden = !panel.hidden;
+                b.setAttribute("aria-expanded", String(!panel.hidden));
+            });
+        });
+    </script>
 
 </body>
 
