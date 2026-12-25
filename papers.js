@@ -7,6 +7,39 @@
     const self = (root.dataset.self || "").toLowerCase();
     const status = root.querySelector(".papers-status");
 
+    // Papers not listed on the lab page, in the same shape fetchPublications returns.
+    // Merged by year; skipped if the lab page later lists the same title.
+    const EXTRA = [
+        {
+            year: "2025",
+            title: "Evaluating Machine Learning Approaches for ASCII Art Generation",
+            authors: [
+                { name: "Sai Coumar", url: "https://commalab.org/members/sai" },
+                { name: "Zachary Kingston", url: "https://commalab.org/members/kingston" },
+            ],
+            badge: "arXiv",
+            badgeColor: "#B31B1B",
+            venue: "arXiv preprint",
+            image: "images/ascii-art-ml.jpg",
+            abstract: "Generating structured ASCII art using computational techniques demands a careful interplay between aesthetic representation and computational precision, requiring models that can effectively translate visual information into symbolic text characters. Although Convolutional Neural Networks (CNNs) have shown promise in this domain, the comparative performance of deep learning architectures and classical machine learning methods remains unexplored. This paper explores the application of contemporary ML and DL methods to generate structured ASCII art, focusing on three key criteria: fidelity, character classification accuracy, and output quality. We investigate deep learning architectures, including Multilayer Perceptrons (MLPs), ResNet, and MobileNetV2, alongside classical approaches such as Random Forests, Support Vector Machines (SVMs) and k-Nearest Neighbors (k-NN), trained on an augmented synthetic dataset of ASCII characters. Our results show that complex neural network architectures often fall short in producing high-quality ASCII art, whereas classical machine learning classifiers, despite their simplicity, achieve performance similar to CNNs. Our findings highlight the strength of classical methods in bridging model simplicity with output quality, offering new insights into ASCII art synthesis and machine learning on image data with low dimensionality.",
+            bibtex: "@article{coumar2025ascii,\n  title   = {Evaluating Machine Learning Approaches for ASCII Art Generation},\n  author  = {Coumar, Sai and Kingston, Zachary},\n  journal = {arXiv preprint arXiv:2503.14375},\n  year    = {2025}\n}",
+            links: [
+                { label: "PDF", url: "https://arxiv.org/pdf/2503.14375" },
+                { label: "Code", url: "https://github.com/saiccoumar/deep_ascii_converter" },
+            ],
+        },
+    ];
+
+    // Newest year first; within a year, lab-page papers keep their order and extras follow.
+    function merge(pubs) {
+        const seen = new Set(pubs.map((p) => p.title.trim().toLowerCase()));
+        const all = pubs.concat(EXTRA.filter((p) => !seen.has(p.title.trim().toLowerCase())));
+        return all
+            .map((p, i) => [p, i])
+            .sort((a, b) => (parseInt(b[0].year, 10) || 0) - (parseInt(a[0].year, 10) || 0) || a[1] - b[1])
+            .map(([p]) => p);
+    }
+
     function toggleButton(label, panel, group) {
         const b = el("button", "pub-btn", label);
         b.type = "button";
@@ -80,6 +113,7 @@
     }
 
     fetchPublications(source)
+        .then(merge)
         .then((pubs) => {
             const frag = document.createDocumentFragment();
             let year = null;
